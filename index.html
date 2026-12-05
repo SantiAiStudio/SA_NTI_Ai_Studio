@@ -40,6 +40,7 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 <div class="card" onclick="openGenerator('Worksheet Anak AI','Buat materi belajar anak.')"><div class="emoji">🧩</div><h3>Worksheet Anak AI</h3><p>Materi edukasi PAUD, TK, dan SD.</p><span class="tag">MULAI WORKSHEET</span></div>
 </div>
 
+ 
 <section class="panel" id="generator">
 <h2 id="generatorTitle">Generator AI</h2><p id="generatorDescription"></p>
 <div id="affiliateForm" style="display:none">
@@ -73,7 +74,6 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 <label>Upload foto Master Character (opsional)</label><input type="file" id="characterImage" accept="image/*">
 <div class="preview" id="characterPreview"></div>
 </div>
-
 <div class="fieldgroup">
 <h3>4. Background dan Branding Produk</h3>
 <label>Pilihan background</label><select id="background"><option>Otomatis sesuai kategori produk</option><option>Showroom / toko sepatu</option><option>Butik / fashion store</option><option>Fashion mall</option><option>Butik tas dan aksesoris</option><option>Studio produk minimalis</option><option>Dapur / rumah modern</option><option>Beauty studio</option><option>Meja kerja modern</option><option>Outdoor natural</option><option>Custom background</option></select>
@@ -114,28 +114,55 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 </div>
 <button class="secondary" onclick="closeGenerator()">Tutup</button>
 <div id="result" class="result"></div>
+<div id="sceneResults" style="margin-top:16px"></div>
 </section>
 </main>
 <footer>SA_NTI_Ai Studio © 2026<br>Your All-in-One AI Creative Platform</footer>
-
+ 
 <script>
 let selectedGenerator="", generatedOutput="", generatedPrompts=[];
 const featureData={
-"Tas dan fashion":["Bahan premium","Kompartemen / banyak ruang","Resleting kuat","Tali dapat disesuaikan","Desain ringan","Mudah dipadukan"],
-"Sepatu dan sandal":["Sol empuk","Anti-slip","Breathable","Ringan","Bahan fleksibel","Jahitan rapi"],
-"Kecantikan":["Melembapkan","Cepat meresap","Tidak lengket","Aroma lembut","Mudah digunakan"],
-"Gadget dan elektronik":["Baterai tahan lama","Pengisian cepat","Tahan benturan","Desain ringkas","Mudah dioperasikan"],
-"Rumah tangga":["Mudah dibersihkan","Multifungsi","Tahan panas","Hemat tempat","Praktis digunakan"],
-"Umum":["Anti air","Tahan gores","Mudah dibawa","Desain minimalis","Material kokoh"]
+"Tas dan fashion":["Bahan premium","Kompartemen / banyak ruang","Resleting kuat","Tali dapat disesuaikan","Desain ringan","Mudah dipadukan","Anti air","Tahan gores","Bahan nyaman","Jahitan rapi","Tidak mudah kusut"],
+"Kecantikan/Skincare":["Melembapkan","Cepat meresap","Tidak lengket","Aroma lembut","Tekstur ringan","Mudah digunakan"],
+"Jam tangan":["Tampilan elegan","Tali dapat disesuaikan","Angka mudah dibaca","Desain minimalis","Fitur tanggal","Tahan air (hanya jika terverifikasi)"],
+"Sepatu/sandal":["Sol empuk","Anti-slip","Breathable","Ringan","Bahan fleksibel","Jahitan rapi","Mudah dipakai"],
+"Gadget/elektronik":["Baterai tahan lama","Pengisian cepat","Tahan benturan","Desain ringkas","Mudah dioperasikan","Kompatibilitas perangkat"],
+"Umum":["Anti air","Tahan gores","Mudah dibawa","Desain minimalis","Material kokoh"],
+"Alat dan perlengkapan rumah tangga":["Mudah dibersihkan","Multifungsi","Tahan panas (jika terverifikasi)","Hemat tempat","Praktis digunakan","Mudah disimpan"],
+"Perlengkapan sekolah anak-anak":["Ringan dibawa","Mudah digunakan","Kompartemen penyimpanan","Bahan mudah dibersihkan","Desain menarik","Ukuran sesuai kebutuhan anak"]
 };
 function renderFeatures(){
  const host=document.getElementById("featureGroups");
  host.innerHTML="";
  Object.entries(featureData).forEach(([group,items],i)=>{
-  const wrap=document.createElement("div");wrap.innerHTML="<strong>"+group+"</strong>";
-  const grid=document.createElement("div");grid.className="checkgrid";
-  items.forEach((item,j)=>{const lab=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.value=item;cb.name="feature";lab.append(cb,document.createTextNode(item));grid.append(lab)});
-  wrap.append(grid);host.append(wrap);
+  const wrap=document.createElement("div");
+  wrap.style.cssText="border:1px solid #35405e;border-radius:10px;margin:9px 0;overflow:hidden";
+  const toggle=document.createElement("button");
+  toggle.type="button";
+  toggle.className="secondary";
+  toggle.style.cssText="width:100%;margin:0;text-align:left;display:flex;justify-content:space-between;align-items:center;border-radius:0;padding:13px";
+  toggle.setAttribute("aria-expanded","false");
+  const title=document.createElement("span");
+  title.textContent=group+" ("+items.length+" pilihan)";
+  const arrow=document.createElement("span");
+  arrow.textContent="＋";
+  toggle.append(title,arrow);
+  const grid=document.createElement("div");
+  grid.className="checkgrid";
+  grid.style.cssText="display:none;padding:12px;margin:0";
+  items.forEach(item=>{
+   const lab=document.createElement("label");
+   const cb=document.createElement("input");
+   cb.type="checkbox";cb.value=item;cb.name="feature";
+   lab.append(cb,document.createTextNode(item));grid.append(lab);
+  });
+  toggle.addEventListener("click",()=>{
+   const opening=grid.style.display==="none";
+   grid.style.display=opening?"grid":"none";
+   toggle.setAttribute("aria-expanded",String(opening));
+   arrow.textContent=opening?"－":"＋";
+  });
+  wrap.append(toggle,grid);host.append(wrap);
  });
 }
 renderFeatures();
@@ -169,6 +196,7 @@ document.getElementById("storeShots").addEventListener("change",()=>previewFiles
 function createAffiliate(){
  const val=id=>document.getElementById(id).value.trim();
  const product=val("product");if(!product){alert("Masukkan nama produk terlebih dahulu.");return}
+ 
  const category=val("category"),platform=val("platform"),adStyle=val("adStyle"),visual=val("visual"),ratio=val("ratio");
  const duration=Number(val("sceneDuration")),count=Number(val("sceneCount")),voice=val("voice"),cta=val("cta");
  const benefit=val("benefit"),custom=val("customFeatures");
@@ -190,10 +218,46 @@ function createAffiliate(){
   const text=isFirst?hook:isLast?cta:review;
   const prompt=`PROMPT VIDEO SCENE ${i+1} — ${beat}\nDurasi klip: ${duration} detik.\nFormat: ${ratio}, ${visual}, kualitas detail tinggi, iklan ${adStyle} untuk ${platform}.\nProduk: ${product} (${category}).\nAksi visual: ${isFirst?"Buka dengan visual yang langsung menarik perhatian. Perlihatkan produk melalui komposisi yang kuat dan berbeda, bukan sekadar zoom biasa.":isLast?"Tampilkan produk secara jelas sebagai hero shot penutup. Sisakan ruang visual untuk CTA dan akhiri dengan komposisi yang meyakinkan.":"Demonstrasikan detail produk melalui aksi yang relevan: perubahan sudut kamera, interaksi model/tangan, close-up tekstur, atau penggunaan produk sesuai jenisnya. Hindari gerakan kamera berulang."}\nFokus narasi/teks: ${text}\nAudio: ${voice}.\n${subjectLock}\n${bgLock}\n${productLock}\n${brandLock}\nCLAIM SAFETY: Gunakan hanya spesifikasi yang dimasukkan pengguna dan jangan menambahkan klaim yang tidak terverifikasi.`;
   generatedPrompts.push(prompt);
- }
+   }
  const imagePrompts=generatedPrompts.map((p,i)=>"PROMPT GAMBAR KEYFRAME SCENE "+(i+1)+"\nBuat keyframe iklan produk "+product+" untuk scene "+(i+1)+". Gaya "+visual+", rasio "+ratio+", pencahayaan profesional, komposisi "+adStyle+". Ambil momen visual paling kuat dari adegan ini:\n"+p+"\n"+productLock+"\n"+brandLock);
  generatedOutput="SA_NTI_Ai AFFILIATE STUDIO\nMODE PROMPT / SIMULASI LOKAL\n================================\n\nPRODUK: "+product+"\nKATEGORI: "+category+"\nPLATFORM: "+platform+"\nGAYA IKLAN: "+adStyle+"\nVISUAL: "+visual+"\nRASIO: "+ratio+"\nJUMLAH SCENE: "+count+"\nDURASI PER SCENE: "+duration+" detik\nTOTAL DURASI: "+(count*duration)+" detik\nAUDIO: "+voice+"\nSUBJEK: "+subject+"\nBACKGROUND: "+background+"\nBRANDING: "+brandMode+"\n\n1. HOOK\n"+hook+"\n\n2. REVIEW / SPESIFIKASI\n"+review+"\n\n3. STORYBOARD DAN PROMPT VIDEO TERPISAH\n\n"+generatedPrompts.join("\n\n--------------------------------\n\n")+"\n\n4. PROMPT GAMBAR KEYFRAME\n\n"+imagePrompts.join("\n\n--------------------------------\n\n")+"\n\n5. CTA\n"+cta+"\n\n6. CAPTION\nKenali detail "+product+" dan sesuaikan dengan kebutuhanmu. "+cta+"\n\n7. HASHTAG\n#AffiliateIndonesia #ReviewProduk #RekomendasiProduk #RacunBelanja #"+platform.replace(/\s/g,"")+"\n\nCATATAN PENTING\n- Screenshot toko dan foto hanya dipratinjau; sistem ini belum membaca gambar secara otomatis.\n- Unggah sendiri foto referensi ke Google Flow bersama prompt setiap scene.\n- Klaim produk harus sesuai deskripsi toko atau informasi yang sudah kamu pastikan.\n- Jumlah scene dan durasi per scene diatur terpisah.";
  document.getElementById("result").textContent=generatedOutput;
+ renderSceneResults();
+}
+
+function renderSceneResults(){
+ const host=document.getElementById("sceneResults");
+ host.innerHTML="";
+ if(!generatedPrompts.length)return;
+ const heading=document.createElement("h3");
+ heading.textContent="PROMPT VIDEO PER SCENE";
+ host.append(heading);
+ generatedPrompts.forEach((prompt,index)=>{
+  const card=document.createElement("div");
+  card.style.cssText="background:#1c243b;border:1px solid #35405e;border-radius:12px;padding:14px;margin:12px 0";
+  const title=document.createElement("h4");
+  title.textContent="SCENE "+(index+1);
+  title.style.margin="0 0 8px";
+  const detail=document.createElement("p");
+  detail.className="small";
+  detail.textContent="Durasi "+document.getElementById("sceneDuration").value+" detik";
+  const content=document.createElement("div");
+  content.className="result";
+  content.textContent=prompt;
+  content.style.marginTop="8px";
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent="📋 Salin Scene "+(index+1);
+  button.addEventListener("click",()=>copyScene(index));
+  card.append(title,detail,content,button);
+  host.append(card);
+ });
+}
+
+function copyScene(index){
+ const prompt=generatedPrompts[index];
+ if(!prompt){alert("Prompt scene belum tersedia.");return}
+ copyText(prompt,"Prompt Scene "+(index+1));
 }
 function copyText(text,label){
  if(!text){alert("Buat konten terlebih dahulu.");return}
