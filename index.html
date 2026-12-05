@@ -225,23 +225,29 @@ const review=benefit||"Tampilkan detail produk, bahan, bentuk, fitur, dan keungg
   
 const productLock = "PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
 
+
 const imagePrompt1 = `SCENE 1 — HOOK:
 Buat gambar iklan produk ${product}.
 Tampilkan produk sebagai fokus utama dengan komposisi premium, kamera close-up, pencahayaan sinematik, dan latar elegan.
+Tonjolkan daya tarik utama produk berdasarkan keunggulan berikut: ${benefit || "Tampilkan desain dan tampilan produk yang menarik sesuai foto referensi"}.
 Teks layar: Cari ${product}?
 ${productLock}`;
 
 const imagePrompt2 = `SCENE 2 — REVIEW:
 Buat gambar review produk ${product}.
 Tampilkan close-up bahan, bentuk, tekstur, warna, dan detail produk berdasarkan foto referensi.
+Visualisasikan keunggulan produk berikut secara relevan: ${benefit || "Tampilkan detail produk sesuai foto referensi"}.
 Pencahayaan terang dan premium, detail tajam, komposisi profesional.
+Jangan menampilkan fitur yang tidak dapat dibuktikan secara visual.
 ${productLock}`;
 
 const imagePrompt3 = `SCENE 3 — CTA:
 Buat gambar penutup iklan produk ${product}.
 Tampilkan produk secara utuh, jelas, dan menarik dengan latar elegan serta pencahayaan premium.
+Tonjolkan tampilan terbaik produk berdasarkan keunggulan berikut: ${benefit || "Tampilkan produk secara menarik sesuai foto referensi"}.
 Teks layar: ${cta || "Tertarik sama produknya? Cek detailnya di TikTok Shop 👀"}
 ${productLock}`;
+  
 
 "PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
 const scenes=duration==="10 detik"
