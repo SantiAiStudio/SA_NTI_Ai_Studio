@@ -140,6 +140,19 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 <button type="button" onclick="copyVideoPrompt()">
 🎬 Salin Prompt Video
 </button>
+  
+<button type="button" onclick="copyImagePrompt(1)">
+🖼️ Salin Gambar Scene 1
+</button>
+
+<button type="button" onclick="copyImagePrompt(2)">
+🖼️ Salin Gambar Scene 2
+</button>
+
+<button type="button" onclick="copyImagePrompt(3)">
+🖼️ Salin Gambar Scene 3
+</button>
+  
 </div>
 
 <div id="generalForm">
@@ -210,6 +223,23 @@ if(!product){alert("Masukkan nama produk terlebih dahulu.");return;}
 const hook="Lagi cari "+product+"? Coba lihat detail produk yang satu ini!";
 const review=benefit||"Tampilkan detail produk, bahan, bentuk, fitur, dan keunggulannya sesuai informasi asli produk.";
   const productLock=
+    const imagePrompt1 = `SCENE 1 — HOOK:
+Buat gambar iklan produk ${product}.
+Tampilkan produk sebagai fokus utama dengan komposisi premium, kamera close-up, pencahayaan sinematik, dan latar elegan.
+Teks layar: Cari ${product}?
+${productLock}`;
+
+const imagePrompt2 = `SCENE 2 — REVIEW:
+Buat gambar review produk ${product}.
+Tampilkan close-up bahan, bentuk, tekstur, warna, dan detail produk berdasarkan foto referensi.
+Pencahayaan terang dan premium, detail tajam, komposisi profesional.
+${productLock}`;
+
+const imagePrompt3 = `SCENE 3 — CTA:
+Buat gambar penutup iklan produk ${product}.
+Tampilkan produk secara utuh, jelas, dan menarik dengan latar elegan serta pencahayaan premium.
+Teks layar: ${cta || "Tertarik sama produknya? Cek detailnya di TikTok Shop 👀"}
+${productLock}`;
 "PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
 const scenes=duration==="10 detik"
 ?"SCENE 1 — HOOK (0–3 DETIK)\n"+
@@ -244,7 +274,8 @@ const scenes=duration==="10 detik"
 "Visual: Tampilkan produk secara utuh.\n"+
 "Kamera: Slow pull-back.\n"+
 "Teks layar: "+cta;
-const output=
+  
+const output =
 "SA_NTI_Ai AFFILIATE STUDIO\nMODE SIMULASI Rp0\n"+
 "==============================\n\n"+
 "PRODUK: "+product+
@@ -257,9 +288,12 @@ const output=
 "\n\n1. HOOK PEMBUKA\n"+hook+
 "\n\n2. REVIEW PRODUK\n"+review+
 "\n\n3. STORYBOARD\n"+scenes+
-"\n\n4. PROMPT GAMBAR\n"+
+"\n\n4. PROMPT GAMBAR UTAMA\n"+
 "Foto iklan "+product+". "+productLock+" Produk menjadi fokus utama. Gaya "+visual+", pencahayaan profesional, komposisi iklan "+adStyle+", detail tajam, rasio 9:16.\n"+
-"\n5. PROMPT VIDEO\n"+
+"\n4A. PROMPT GAMBAR SCENE 1 — HOOK\n"+imagePrompt1+
+"\n\n4B. PROMPT GAMBAR SCENE 2 — REVIEW\n"+imagePrompt2+
+"\n\n4C. PROMPT GAMBAR SCENE 3 — CTA\n"+imagePrompt3+
+"\n\n5. PROMPT VIDEO\n"+
 "Buat video promosi "+product+" berdurasi "+duration+". "+productLock+" "+scenes+" Gerakan kamera halus, transisi rapi, gaya "+visual+".\n"+
 "\n6. TEKS / CTA\n"+cta+
 "\n\n7. CAPTION\n"+
@@ -267,6 +301,7 @@ const output=
 "\n\n8. HASHTAG\n"+
 "#AffiliateIndonesia #RacunBelanja #ReviewProduk #RekomendasiProduk #TikTokShop\n"+
 "\nCatatan: Pastikan semua klaim produk sesuai informasi penjual dan foto referensi.";
+  
 document.getElementById("result").textContent=output;
 }
 function previewProductImage(event){
@@ -319,6 +354,38 @@ navigator.clipboard.writeText(text).then(
     () => alert("Gagal menyalin. Silakan salin manual.")
   );
   }
+  
+function copyImagePrompt(sceneNumber){
+  const result = document.getElementById("result").textContent;
+
+  const headings = {
+    1: "4A. PROMPT GAMBAR SCENE 1",
+    2: "4B. PROMPT GAMBAR SCENE 2",
+    3: "4C. PROMPT GAMBAR SCENE 3"
+  };
+
+  const nextHeadings = {
+    1: "4B. PROMPT GAMBAR SCENE 2",
+    2: "4C. PROMPT GAMBAR SCENE 3",
+    3: "5. PROMPT VIDEO"
+  };
+
+  const start = result.indexOf(headings[sceneNumber]);
+  const end = result.indexOf(nextHeadings[sceneNumber]);
+
+  if(start === -1 || end === -1){
+    alert("Buat konten Affiliate terlebih dahulu.");
+    return;
+  }
+
+  const prompt = result.substring(start, end).trim();
+
+  navigator.clipboard.writeText(prompt).then(
+    () => alert("Prompt Gambar Scene " + sceneNumber + " berhasil disalin!"),
+    () => alert("Gagal menyalin. Silakan salin manual.")
+  );
+}
+  
 </script>
 </body>
 </html>
