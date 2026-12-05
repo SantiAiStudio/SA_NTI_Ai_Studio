@@ -133,6 +133,13 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 
 <p class="small">Mode simulasi Rp0. Hasil dibuat dari template lokal, bukan layanan AI berbayar.</p>
 <button onclick="createAffiliate()">Buat Konten Affiliate</button>
+  <button type="button" onclick="copyResult()">
+📋 Salin Semua Hasil
+</button>
+
+<button type="button" onclick="copyVideoPrompt()">
+🎬 Salin Prompt Video
+</button>
 </div>
 
 <div id="generalForm">
@@ -295,6 +302,23 @@ navigator.clipboard.writeText(text).then(
 ()=>alert("Silakan salin hasil secara manual.")
 );
 }
+  function copyVideoPrompt(){
+  const result = document.getElementById("result").textContent;
+  const start = result.indexOf("5. PROMPT VIDEO");
+  const end = result.indexOf("6. TEKS / CTA");
+
+  if(start === -1 || end === -1){
+    alert("Buat konten Affiliate terlebih dahulu.");
+    return;
+  }
+
+  const prompt = result.substring(start, end).trim();
+
+  navigator.clipboard.writeText(prompt).then(
+    () => alert("Prompt Video berhasil disalin!"),
+    () => alert("Gagal menyalin. Silakan salin manual.")
+  );
+  }
 </script>
 </body>
 </html>
