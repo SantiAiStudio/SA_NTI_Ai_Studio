@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -18,15 +19,16 @@ main{padding:20px;max-width:950px;margin:auto}
 .card p{font-size:13px;color:#bbc4dc;line-height:1.5}
 .tag{font-size:11px;color:#b9c8ff}
 .panel{display:none;margin-top:22px;padding:18px;background:#1c243b;border-radius:15px}
-input,textarea,select{width:100%;padding:12px;margin:10px 0;background:#101426;color:white;border:1px solid #56617c;border-radius:8px}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 14px;background:#101426;color:white;border:1px solid #56617c;border-radius:8px}
+label{display:block;font-size:14px;color:#dce3fa}
 button{padding:12px 18px;background:#7865ef;color:white;border:0;border-radius:8px;margin:5px 3px;cursor:pointer}
-#result{white-space:pre-wrap;line-height:1.6;margin-top:15px}
+.result{white-space:pre-wrap;line-height:1.6;margin-top:15px;background:#101426;padding:15px;border-radius:10px}
+.small{font-size:12px;color:#bbc4dc}
 footer{text-align:center;padding:30px;color:#999;font-size:12px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
 <div>YOUR ALL-IN-ONE AI CREATIVE PLATFORM</div>
 <h1>SA_NTI_Ai Studio</h1>
@@ -35,62 +37,108 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 
 <main>
 <h2>Pilih Generator AI</h2>
-
 <div class="grid">
 <div class="card" onclick="openGenerator('Drama AI','Buat serial drama dari ide cerita kamu.')">
 <div class="emoji">🎬</div><h3>Drama AI</h3>
 <p>Buat cerita serial, karakter, episode, dan storyboard.</p>
-<span class="tag">MULAI DRAMA</span>
-</div>
+<span class="tag">MULAI DRAMA</span></div>
 
 <div class="card" onclick="openGenerator('Affiliate AI','Buat konsep iklan dari produk kamu.')">
 <div class="emoji">🛍️</div><h3>Affiliate AI</h3>
 <p>Konten promosi TikTok, Shopee, dan Instagram.</p>
-<span class="tag">MULAI AFFILIATE</span>
-</div>
+<span class="tag">MULAI AFFILIATE</span></div>
 
 <div class="card" onclick="openGenerator('Cerita Pendek AI','Buat cerita pendek berbagai genre.')">
 <div class="emoji">📖</div><h3>Cerita Pendek AI</h3>
 <p>Fabel, horor, fantasi, dan petualangan.</p>
-<span class="tag">MULAI STORY</span>
-</div>
+<span class="tag">MULAI STORY</span></div>
 
 <div class="card" onclick="openGenerator('ASMR AI','Buat konten relaksasi.')">
 <div class="emoji">🌧️</div><h3>ASMR AI</h3>
 <p>Suara alam, hujan, air, dan relaksasi.</p>
-<span class="tag">MULAI ASMR</span>
-</div>
+<span class="tag">MULAI ASMR</span></div>
 
 <div class="card" onclick="openGenerator('Cooking AI','Buat resep dan konsep video memasak.')">
 <div class="emoji">🍳</div><h3>Cooking AI</h3>
 <p>Resep, bahan, dan langkah memasak.</p>
-<span class="tag">MULAI COOKING</span>
-</div>
+<span class="tag">MULAI COOKING</span></div>
 
 <div class="card" onclick="openGenerator('Worksheet Anak AI','Buat materi belajar anak.')">
 <div class="emoji">🧩</div><h3>Worksheet Anak AI</h3>
 <p>Materi edukasi PAUD, TK, dan SD.</p>
-<span class="tag">MULAI WORKSHEET</span>
-</div>
+<span class="tag">MULAI WORKSHEET</span></div>
 </div>
 
 <section class="panel" id="generator">
 <h2 id="generatorTitle">Generator AI</h2>
 <p id="generatorDescription"></p>
 
-<label>Ide atau kebutuhan kamu:</label>
-<textarea id="idea" rows="4" placeholder="Tuliskan ide kamu di sini..."></textarea>
+<div id="affiliateForm" style="display:none">
+<label>Nama produk</label>
+<input id="product" placeholder="Contoh: Sepatu Sneakers Pria">
 
-<label>Gaya visual:</label>
-<select id="style">
-<option>Realistic</option>
-<option>Cinematic</option>
-<option>Anime</option>
-<option>3D</option>
-<option>Cartoon</option>
+<label>Kategori produk</label>
+<select id="category">
+<option>All</option><option>Fashion</option><option>Elektronik</option>
+<option>Kecantikan</option><option>Rumah Tangga</option>
+<option>Makanan dan Minuman</option><option>Perlengkapan Kerja</option>
+<option>Perlengkapan Sekolah</option><option>Lainnya</option>
 </select>
 
+<label>Platform</label>
+<select id="platform">
+<option>All</option><option>TikTok Shop</option>
+<option>Shopee Video</option><option>Instagram Reels</option>
+</select>
+
+<label>Gaya iklan</label>
+<select id="adStyle">
+<option>Mixed</option><option>Premium / High-End</option>
+<option>Review Natural</option><option>Cinematic</option>
+<option>Soft Selling</option><option>Hard Selling</option>
+</select>
+
+<label>Durasi video</label>
+<select id="duration">
+<option>10 detik</option><option>15 detik</option>
+<option>20 detik</option><option>30 detik</option>
+</select>
+
+<label>Gaya visual</label>
+<select id="visual">
+<option>Realistic</option><option>Cinematic</option>
+<option>3D</option><option>Anime</option><option>Cartoon</option>
+</select>
+
+<label>Voice over</label>
+<select id="voice">
+<option>Tanpa Voice Over, teks saja</option>
+<option>Narasi suara wanita</option>
+<option>Narasi suara pria</option>
+<option>Dialog karakter</option>
+</select>
+
+<label>Keunggulan atau detail produk</label>
+<textarea id="benefit" rows="3" placeholder="Tuliskan bahan, fitur, warna, ukuran, atau keunggulan produk..."></textarea>
+
+<label>CTA / ajakan membeli</label>
+<input id="cta" value="Tertarik sama produknya? Cek detailnya di TikTok Shop 👀">
+
+<p class="small">Mode simulasi Rp0. Hasil dibuat dari template lokal, bukan layanan AI berbayar.</p>
+<button onclick="createAffiliate()">Buat Konten Affiliate</button>
+</div>
+
+<div id="generalForm">
+<label>Ide atau kebutuhan kamu:</label>
+<textarea id="idea" rows="4" placeholder="Tuliskan ide kamu di sini..."></textarea>
+<label>Gaya visual:</label>
+<select id="style">
+<option>Realistic</option><option>Cinematic</option>
+<option>Anime</option><option>3D</option><option>Cartoon</option>
+</select>
 <button onclick="createDraft()">Buat Konsep</button>
+</div>
+
 <button onclick="closeGenerator()">Tutup</button>
 <div id="result"></div>
 </section>
@@ -110,6 +158,10 @@ document.getElementById("generatorTitle").textContent=name;
 document.getElementById("generatorDescription").textContent=description;
 document.getElementById("generator").style.display="block";
 document.getElementById("result").textContent="";
+
+const isAffiliate=name==="Affiliate AI";
+document.getElementById("affiliateForm").style.display=isAffiliate?"block":"none";
+document.getElementById("generalForm").style.display=isAffiliate?"none":"block";
 document.getElementById("generator").scrollIntoView({behavior:"smooth"});
 }
 
@@ -120,19 +172,68 @@ document.getElementById("generator").style.display="none";
 function createDraft(){
 const idea=document.getElementById("idea").value.trim();
 const style=document.getElementById("style").value;
-
-if(!idea){
-alert("Silakan tuliskan ide terlebih dahulu.");
-return;
-}
-
+if(!idea){alert("Silakan tuliskan ide terlebih dahulu.");return;}
 document.getElementById("result").textContent=
 "KONSEP "+selectedGenerator.toUpperCase()+
 "\n\nIde: "+idea+
 "\nGaya visual: "+style+
-"\n\nKonsep awal berhasil dibuat. Integrasi layanan AI akan dilakukan pada tahap berikutnya.";
+"\n\nKonsep awal berhasil dibuat. Ini masih mode simulasi Rp0.";
+}
+
+function createAffiliate(){
+const product=document.getElementById("product").value.trim();
+const category=document.getElementById("category").value;
+const platform=document.getElementById("platform").value;
+const adStyle=document.getElementById("adStyle").value;
+const duration=document.getElementById("duration").value;
+const visual=document.getElementById("visual").value;
+const voice=document.getElementById("voice").value;
+const benefit=document.getElementById("benefit").value.trim();
+const cta=document.getElementById("cta").value.trim();
+
+if(!product){alert("Masukkan nama produk terlebih dahulu.");return;}
+
+const hook="Lagi cari "+product+"? Coba lihat detail produk yang satu ini!";
+const review=benefit||"Tampilkan detail produk, bahan, bentuk, fitur, dan keunggulannya sesuai informasi asli produk.";
+const scenes=duration==="10 detik"
+?"0–3 detik: Hook visual, tampilkan produk dengan jelas.\n3–7 detik: Close-up detail dan keunggulan produk.\n7–10 detik: Tampilkan produk dan CTA."
+:"Awal: Hook yang menarik perhatian.\nBagian tengah: Tampilkan detail, fitur, dan keunggulan produk.\nAkhir: Tampilkan produk dengan jelas dan CTA.";
+
+const output=
+"SA_NTI_Ai AFFILIATE STUDIO\nMODE SIMULASI Rp0\n"+
+"==============================\n\n"+
+"PRODUK: "+product+
+"\nKATEGORI: "+category+
+"\nPLATFORM: "+platform+
+"\nGAYA IKLAN: "+adStyle+
+"\nDURASI: "+duration+
+"\nVISUAL: "+visual+
+"\nAUDIO: "+voice+
+"\n\n1. HOOK PEMBUKA\n"+hook+
+"\n\n2. REVIEW PRODUK\n"+review+
+"\n\n3. STORYBOARD\n"+scenes+
+"\n\n4. PROMPT GAMBAR\n"+
+"Foto iklan "+product+". Produk menjadi fokus utama, bentuk, warna, logo, dan detail mengikuti foto referensi asli. Gaya "+visual+", pencahayaan profesional, komposisi iklan "+adStyle+", detail tajam, rasio 9:16.\n"+
+"\n5. PROMPT VIDEO\n"+
+"Buat video promosi "+product+" berdurasi "+duration+". "+scenes+" Gerakan kamera halus, transisi rapi, produk tetap konsisten dengan foto referensi, gaya "+visual+".\n"+
+"\n6. TEKS / CTA\n"+cta+
+"\n\n7. CAPTION\n"+
+"Kenali detail "+product+" sebelum memilih. Lihat informasi produk dan sesuaikan dengan kebutuhanmu. "+cta+
+"\n\n8. HASHTAG\n"+
+"#AffiliateIndonesia #RacunBelanja #ReviewProduk #RekomendasiProduk #TikTokShop\n"+
+"\nCatatan: Pastikan semua klaim produk sesuai informasi penjual dan foto referensi.";
+
+document.getElementById("result").textContent=output;
+}
+
+function copyResult(){
+const text=document.getElementById("result").textContent;
+if(!text){alert("Belum ada hasil untuk disalin.");return;}
+navigator.clipboard.writeText(text).then(
+()=>alert("Hasil berhasil disalin!"),
+()=>alert("Silakan salin hasil secara manual.")
+);
 }
 </script>
-
 </body>
 </html>
