@@ -202,6 +202,8 @@ if(!product){alert("Masukkan nama produk terlebih dahulu.");return;}
 
 const hook="Lagi cari "+product+"? Coba lihat detail produk yang satu ini!";
 const review=benefit||"Tampilkan detail produk, bahan, bentuk, fitur, dan keunggulannya sesuai informasi asli produk.";
+  const productLock=
+"PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
 const scenes=duration==="10 detik"
 ?"0–3 detik: Hook visual, tampilkan produk dengan jelas.\n3–7 detik: Close-up detail dan keunggulan produk.\n7–10 detik: Tampilkan produk dan CTA."
 :"Awal: Hook yang menarik perhatian.\nBagian tengah: Tampilkan detail, fitur, dan keunggulan produk.\nAkhir: Tampilkan produk dengan jelas dan CTA.";
@@ -220,16 +222,15 @@ const output=
 "\n\n2. REVIEW PRODUK\n"+review+
 "\n\n3. STORYBOARD\n"+scenes+
 "\n\n4. PROMPT GAMBAR\n"+
-"Foto iklan "+product+". Produk menjadi fokus utama, bentuk, warna, logo, dan detail mengikuti foto referensi asli. Gaya "+visual+", pencahayaan profesional, komposisi iklan "+adStyle+", detail tajam, rasio 9:16.\n"+
+"Foto iklan "+product+". "+productLock+" Produk menjadi fokus utama. Gaya "+visual+", pencahayaan profesional, komposisi iklan "+adStyle+", detail tajam, rasio 9:16.\n"+
 "\n5. PROMPT VIDEO\n"+
-"Buat video promosi "+product+" berdurasi "+duration+". "+scenes+" Gerakan kamera halus, transisi rapi, produk tetap konsisten dengan foto referensi, gaya "+visual+".\n"+
+"Buat video promosi "+product+" berdurasi "+duration+". "+productLock+" "+scenes+" Gerakan kamera halus, transisi rapi, gaya "+visual+".\n"+
 "\n6. TEKS / CTA\n"+cta+
 "\n\n7. CAPTION\n"+
 "Kenali detail "+product+" sebelum memilih. Lihat informasi produk dan sesuaikan dengan kebutuhanmu. "+cta+
 "\n\n8. HASHTAG\n"+
 "#AffiliateIndonesia #RacunBelanja #ReviewProduk #RekomendasiProduk #TikTokShop\n"+
 "\nCatatan: Pastikan semua klaim produk sesuai informasi penjual dan foto referensi.";
-
 document.getElementById("result").textContent=output;
 }
 function previewProductImage(event){
