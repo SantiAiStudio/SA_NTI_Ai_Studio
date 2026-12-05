@@ -40,7 +40,6 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 <div class="card" onclick="openGenerator('Worksheet Anak AI','Buat materi belajar anak.')"><div class="emoji">🧩</div><h3>Worksheet Anak AI</h3><p>Materi edukasi PAUD, TK, dan SD.</p><span class="tag">MULAI WORKSHEET</span></div>
 </div>
 
- 
 <section class="panel" id="generator">
 <h2 id="generatorTitle">Generator AI</h2><p id="generatorDescription"></p>
 <div id="affiliateForm" style="display:none">
@@ -74,6 +73,7 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 <label>Upload foto Master Character (opsional)</label><input type="file" id="characterImage" accept="image/*">
 <div class="preview" id="characterPreview"></div>
 </div>
+
 <div class="fieldgroup">
 <h3>4. Background dan Branding Produk</h3>
 <label>Pilihan background</label><select id="background"><option>Otomatis sesuai kategori produk</option><option>Showroom / toko sepatu</option><option>Butik / fashion store</option><option>Fashion mall</option><option>Butik tas dan aksesoris</option><option>Studio produk minimalis</option><option>Dapur / rumah modern</option><option>Beauty studio</option><option>Meja kerja modern</option><option>Outdoor natural</option><option>Custom background</option></select>
@@ -118,7 +118,7 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 </section>
 </main>
 <footer>SA_NTI_Ai Studio © 2026<br>Your All-in-One AI Creative Platform</footer>
- 
+
 <script>
 let selectedGenerator="", generatedOutput="", generatedPrompts=[];
 const featureData={
@@ -196,7 +196,6 @@ document.getElementById("storeShots").addEventListener("change",()=>previewFiles
 function createAffiliate(){
  const val=id=>document.getElementById(id).value.trim();
  const product=val("product");if(!product){alert("Masukkan nama produk terlebih dahulu.");return}
- 
  const category=val("category"),platform=val("platform"),adStyle=val("adStyle"),visual=val("visual"),ratio=val("ratio");
  const duration=Number(val("sceneDuration")),count=Number(val("sceneCount")),voice=val("voice"),cta=val("cta");
  const benefit=val("benefit"),custom=val("customFeatures");
@@ -218,7 +217,7 @@ function createAffiliate(){
   const text=isFirst?hook:isLast?cta:review;
   const prompt=`PROMPT VIDEO SCENE ${i+1} — ${beat}\nDurasi klip: ${duration} detik.\nFormat: ${ratio}, ${visual}, kualitas detail tinggi, iklan ${adStyle} untuk ${platform}.\nProduk: ${product} (${category}).\nAksi visual: ${isFirst?"Buka dengan visual yang langsung menarik perhatian. Perlihatkan produk melalui komposisi yang kuat dan berbeda, bukan sekadar zoom biasa.":isLast?"Tampilkan produk secara jelas sebagai hero shot penutup. Sisakan ruang visual untuk CTA dan akhiri dengan komposisi yang meyakinkan.":"Demonstrasikan detail produk melalui aksi yang relevan: perubahan sudut kamera, interaksi model/tangan, close-up tekstur, atau penggunaan produk sesuai jenisnya. Hindari gerakan kamera berulang."}\nFokus narasi/teks: ${text}\nAudio: ${voice}.\n${subjectLock}\n${bgLock}\n${productLock}\n${brandLock}\nCLAIM SAFETY: Gunakan hanya spesifikasi yang dimasukkan pengguna dan jangan menambahkan klaim yang tidak terverifikasi.`;
   generatedPrompts.push(prompt);
-   }
+ }
  const imagePrompts=generatedPrompts.map((p,i)=>"PROMPT GAMBAR KEYFRAME SCENE "+(i+1)+"\nBuat keyframe iklan produk "+product+" untuk scene "+(i+1)+". Gaya "+visual+", rasio "+ratio+", pencahayaan profesional, komposisi "+adStyle+". Ambil momen visual paling kuat dari adegan ini:\n"+p+"\n"+productLock+"\n"+brandLock);
  generatedOutput="SA_NTI_Ai AFFILIATE STUDIO\nMODE PROMPT / SIMULASI LOKAL\n================================\n\nPRODUK: "+product+"\nKATEGORI: "+category+"\nPLATFORM: "+platform+"\nGAYA IKLAN: "+adStyle+"\nVISUAL: "+visual+"\nRASIO: "+ratio+"\nJUMLAH SCENE: "+count+"\nDURASI PER SCENE: "+duration+" detik\nTOTAL DURASI: "+(count*duration)+" detik\nAUDIO: "+voice+"\nSUBJEK: "+subject+"\nBACKGROUND: "+background+"\nBRANDING: "+brandMode+"\n\n1. HOOK\n"+hook+"\n\n2. REVIEW / SPESIFIKASI\n"+review+"\n\n3. STORYBOARD DAN PROMPT VIDEO TERPISAH\n\n"+generatedPrompts.join("\n\n--------------------------------\n\n")+"\n\n4. PROMPT GAMBAR KEYFRAME\n\n"+imagePrompts.join("\n\n--------------------------------\n\n")+"\n\n5. CTA\n"+cta+"\n\n6. CAPTION\nKenali detail "+product+" dan sesuaikan dengan kebutuhanmu. "+cta+"\n\n7. HASHTAG\n#AffiliateIndonesia #ReviewProduk #RekomendasiProduk #RacunBelanja #"+platform.replace(/\s/g,"")+"\n\nCATATAN PENTING\n- Screenshot toko dan foto hanya dipratinjau; sistem ini belum membaca gambar secara otomatis.\n- Unggah sendiri foto referensi ke Google Flow bersama prompt setiap scene.\n- Klaim produk harus sesuai deskripsi toko atau informasi yang sudah kamu pastikan.\n- Jumlah scene dan durasi per scene diatur terpisah.";
  document.getElementById("result").textContent=generatedOutput;
@@ -230,7 +229,7 @@ function renderSceneResults(){
  host.innerHTML="";
  if(!generatedPrompts.length)return;
  const heading=document.createElement("h3");
- heading.textContent="PROMPT VIDEO PER SCENE";
+ heading.textContent="PROMPT VIDEO PER SCENE — SALIN SATU PER SATU";
  host.append(heading);
  generatedPrompts.forEach((prompt,index)=>{
   const card=document.createElement("div");
@@ -247,7 +246,7 @@ function renderSceneResults(){
   content.style.marginTop="8px";
   const button=document.createElement("button");
   button.type="button";
-  button.textContent="📋 Salin Scene "+(index+1);
+  button.textContent="📋 Salin Video Scene "+(index+1);
   button.addEventListener("click",()=>copyScene(index));
   card.append(title,detail,content,button);
   host.append(card);
@@ -259,10 +258,32 @@ function copyScene(index){
  if(!prompt){alert("Prompt scene belum tersedia.");return}
  copyText(prompt,"Prompt Scene "+(index+1));
 }
-function copyText(text,label){
+async function copyText(text,label){
  if(!text){alert("Buat konten terlebih dahulu.");return}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert(label+" berhasil disalin!"),()=>alert("Gagal menyalin. Silakan salin manual."))}
- else{alert("Clipboard tidak tersedia di browser ini. Silakan pilih dan salin hasil secara manual.")}
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+   alert(label+" berhasil disalin!");
+   return;
+  }
+ }catch(error){}
+ try{
+  const area=document.createElement("textarea");
+  area.value=text;
+  area.setAttribute("readonly","");
+  area.style.position="fixed";
+  area.style.top="0";
+  area.style.left="-9999px";
+  area.style.opacity="0";
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  area.setSelectionRange(0,area.value.length);
+  const copied=document.execCommand("copy");
+  document.body.removeChild(area);
+  if(copied){alert(label+" berhasil disalin!");return;}
+ }catch(error){}
+ alert("Belum bisa menyalin otomatis. Silakan tekan lama pada teks prompt, lalu pilih Salin.");
 }
 function copyResult(){copyText(generatedOutput,"Semua hasil")}
 function copyAllPrompts(){copyText(generatedPrompts.join("\n\n--------------------\n\n"),"Semua prompt scene")}
