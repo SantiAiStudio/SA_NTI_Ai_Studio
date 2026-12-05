@@ -222,8 +222,10 @@ if(!product){alert("Masukkan nama produk terlebih dahulu.");return;}
 
 const hook="Lagi cari "+product+"? Coba lihat detail produk yang satu ini!";
 const review=benefit||"Tampilkan detail produk, bahan, bentuk, fitur, dan keunggulannya sesuai informasi asli produk.";
-  const productLock=
-    const imagePrompt1 = `SCENE 1 — HOOK:
+  
+const productLock = "PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
+
+const imagePrompt1 = `SCENE 1 — HOOK:
 Buat gambar iklan produk ${product}.
 Tampilkan produk sebagai fokus utama dengan komposisi premium, kamera close-up, pencahayaan sinematik, dan latar elegan.
 Teks layar: Cari ${product}?
@@ -240,6 +242,7 @@ Buat gambar penutup iklan produk ${product}.
 Tampilkan produk secara utuh, jelas, dan menarik dengan latar elegan serta pencahayaan premium.
 Teks layar: ${cta || "Tertarik sama produknya? Cek detailnya di TikTok Shop 👀"}
 ${productLock}`;
+
 "PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
 const scenes=duration==="10 detik"
 ?"SCENE 1 — HOOK (0–3 DETIK)\n"+
