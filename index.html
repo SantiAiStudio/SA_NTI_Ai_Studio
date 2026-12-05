@@ -249,40 +249,42 @@ Teks layar: ${cta || "Tertarik sama produknya? Cek detailnya di TikTok Shop 👀
 ${productLock}`;
   
 
-"PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
 const scenes=duration==="10 detik"
 ?"SCENE 1 — HOOK (0–3 DETIK)\n"+
-"Visual: Tampilkan "+product+" sebagai fokus utama.\n"+
+"Visual: Tampilkan "+product+" sebagai fokus utama. Tonjolkan daya tarik produk berdasarkan keunggulan berikut: "+(benefit||"Tampilkan desain dan tampilan produk sesuai foto referensi")+".\n"+
 "Kamera: Slow zoom-in menuju produk.\n"+
 "Teks layar: Cari "+product+"?\n"+
 "Efek: Cahaya premium dan transisi halus.\n\n"+
 
 "SCENE 2 — REVIEW (3–7 DETIK)\n"+
-"Visual: Close-up bahan, bentuk, tekstur, dan detail produk sesuai foto referensi.\n"+
-"Kamera: Gerakan menyamping secara perlahan.\n"+
-"Teks layar: "+review+"\n"+
+"Visual: Close-up bahan, bentuk, tekstur, dan detail produk sesuai foto referensi. Tampilkan keunggulan produk: "+(benefit||review)+".\n"+
+"Kamera: Gerakan menyamping secara perlahan untuk memperlihatkan detail produk.\n"+
+"Teks layar: "+(benefit||review)+"\n"+
 "Efek: Highlight detail produk.\n\n"+
 
 "SCENE 3 — CTA (7–10 DETIK)\n"+
-"Visual: Tampilkan produk secara utuh dan jelas.\n"+
+"Visual: Tampilkan produk secara utuh dan jelas. Pertahankan seluruh detail produk sesuai foto referensi.\n"+
 "Kamera: Slow pull-back.\n"+
 "Teks layar: "+cta+"\n"+
 "Efek: Cahaya premium dan penutup elegan."
 
 :"SCENE 1 — HOOK (0–20%)\n"+
-"Visual: Tampilkan produk dengan komposisi menarik.\n"+
+"Visual: Tampilkan "+product+" dengan komposisi menarik. Tonjolkan daya tarik produk: "+(benefit||hook)+".\n"+
 "Kamera: Slow zoom-in.\n"+
 "Teks layar: "+hook+"\n\n"+
 
 "SCENE 2 — REVIEW (20–70%)\n"+
-"Visual: Close-up detail dan keunggulan produk.\n"+
+"Visual: Close-up detail dan keunggulan produk sesuai foto referensi: "+(benefit||review)+".\n"+
 "Kamera: Gerakan kamera halus.\n"+
-"Teks layar: "+review+"\n\n"+
+"Teks layar: "+(benefit||review)+"\n\n"+
 
 "SCENE 3 — CTA (70–100%)\n"+
-"Visual: Tampilkan produk secara utuh.\n"+
+"Visual: Tampilkan produk secara utuh dan jelas.\n"+
 "Kamera: Slow pull-back.\n"+
 "Teks layar: "+cta;
+
+"PRODUCT CONSISTENCY LOCK: Gunakan foto referensi produk sebagai acuan utama. Pertahankan bentuk, warna, motif, bahan, tekstur, logo, tulisan, jahitan, ukuran relatif, dan seluruh detail asli produk. Jangan mengubah desain, jangan menambahkan detail yang tidak ada, jangan mengganti warna, dan jangan membuat produk berbeda pada setiap scene. Produk harus terlihat sama dari awal hingga akhir.";
+
   
 const output =
 "SA_NTI_Ai AFFILIATE STUDIO\nMODE SIMULASI Rp0\n"+
