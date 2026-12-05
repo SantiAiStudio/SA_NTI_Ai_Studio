@@ -159,7 +159,7 @@ function renderFeatures(){
   toggle.addEventListener("click",()=>{
    const opening=grid.style.display==="none";
    grid.style.display=opening?"grid":"none";
-    toggle.setAttribute("aria-expanded",String(opening));
+   toggle.setAttribute("aria-expanded",String(opening));
    arrow.textContent=opening?"－":"＋";
   });
   wrap.append(toggle,grid);host.append(wrap);
@@ -174,7 +174,7 @@ function openGenerator(name,description){
  document.getElementById("generalForm").style.display=aff?"none":"block";
  document.getElementById("generator").scrollIntoView({behavior:"smooth"});
 }
-function closeGenerator(){document.getElementById("generator").style.display="none"}
+ function closeGenerator(){document.getElementById("generator").style.display="none"}
 function createDraft(){
  const idea=document.getElementById("idea").value.trim(),style=document.getElementById("style").value;
  if(!idea){alert("Silakan tuliskan ide terlebih dahulu.");return}
@@ -206,24 +206,38 @@ function createAffiliate(){
  const brandMode=val("brandMode"),brandName=val("brandName");
  const hook="Sedang mencari "+product+"? Lihat detailnya sebelum menentukan pilihan.";
  const review=allFeatures||"Perlihatkan bentuk, bahan, tekstur, warna, dan detail produk sesuai foto referensi.";
- const productLock="PRODUCT CONSISTENCY LOCK: Gunakan seluruh foto referensi produk sebagai acuan utama. Pertahankan bentuk, proporsi, warna, motif, bahan, tekstur, jahitan, aksesori, logo, tulisan, posisi detail, dan desain asli. Jangan mengarang fitur, jangan mengganti warna atau model, jangan menambahkan bagian yang tidak ada. Produk harus konsisten di semua scene.";
+ const productLock="PRODUCT CONSISTENCY LOCK: Gunakan foto referensi sebagai acuan utama. Pertahankan bentuk, proporsi, warna, motif, bahan, tekstur, jahitan, aksesori, logo, tulisan, posisi detail, dan desain asli. Jangan mengarang fitur, mengganti warna/model, atau menambahkan bagian yang tidak ada.";
  const brandLock=brandMode==="No Logo — produk polos"?"BRANDING LOCK: Produk harus polos tanpa logo, tulisan, watermark, atau merek tambahan.":brandMode==="Nama brand khusus"?"BRANDING LOCK: Tampilkan nama brand persis: "+(brandName||"[nama brand belum diisi]")+". Jangan ubah ejaan, bentuk, warna, dan penempatannya; ikuti referensi logo bila tersedia.":"BRANDING LOCK: Ikuti logo dan tulisan yang benar-benar terlihat pada foto referensi. Pertahankan ejaan, bentuk, warna, ukuran relatif, dan posisi. Jangan menciptakan logo baru.";
  const subjectLock=subject==="Master Character (model)"?"SUBJECT LOCK: Gunakan satu "+gender+" sebagai model utama dan pertahankan identitas, wajah, rambut, proporsi, pakaian, serta aksesori di semua scene. "+characterNotes:subject==="Hands only (tangan saja)"?"SUBJECT LOCK: Hanya tampilkan tangan yang memegang atau mendemonstrasikan produk. Jangan tampilkan wajah atau tubuh penuh. "+characterNotes:subject==="Feet only (kaki saja)"?"SUBJECT LOCK: Hanya tampilkan kaki saat mengenakan atau memperlihatkan produk. Pastikan anatomi kaki dan arah sepatu benar. "+characterNotes:"SUBJECT LOCK: Produk saja sebagai fokus. Jangan tampilkan manusia, tangan, kaki, atau model.";
- const bgLock="BACKGROUND LOCK: Gunakan latar "+background+". "+backgroundNotes+" Pertahankan lokasi, tata letak, warna, properti, dan arah pencahayaan yang konsisten di seluruh scene.";
+ const bgLock="BACKGROUND LOCK: Gunakan latar "+background+". "+backgroundNotes+" Pertahankan lokasi, tata letak, warna, properti, dan arah pencahayaan yang konsisten di seluruh scene. Jika menggunakan custom background, jadikan gambar latar yang diunggah sebagai acuan dan jangan mengganti lokasinya.";
  const beats=count===1?["HOOK + REVIEW + CTA"]:count===2?["HOOK + REVIEW","DETAIL + CTA"]:count===3?["HOOK","REVIEW / DETAIL","CTA"]:count===4?["HOOK","PENGENALAN PRODUK","DETAIL / KEUNGGULAN","CTA"]:["HOOK","PENGENALAN","DETAIL UTAMA","DETAIL TAMBAHAN","CTA"];
+ const actionFor=(i)=>{
+  if(subject==="Hands only (tangan saja)" && /tas|bag/i.test(product)){
+   return i===0?"Tangan wanita masuk ke frame dengan gerakan elegan, mengangkat tas dan memperlihatkan siluet serta bagian depan tas. Gunakan gerakan kamera halus dan komposisi editorial, bukan zoom monoton.":i===count-1?"Tangan wanita merapikan posisi tas lalu menahannya dalam hero shot yang jelas. Sisakan ruang kosong untuk teks CTA.":"Tangan wanita mendemonstrasikan detail tas secara berurutan, seperti mengatur tali, membuka kompartemen, atau memperlihatkan tekstur. Lakukan hanya pada bagian yang benar-benar ada pada produk.";
+  }
+  return i===0?"Buka dengan aksi visual yang menarik dan langsung memperlihatkan bentuk utama produk.":i===count-1?"Tampilkan produk sebagai hero shot penutup dengan ruang visual untuk CTA.":"Demonstrasikan detail produk melalui interaksi yang relevan, perubahan sudut kamera, dan close-up tekstur. Hindari gerakan kamera berulang.";
+ };
+ const textFor=(i)=>count===1?"HOOK: "+hook+"\nREVIEW: "+review+"\nCTA: "+cta:(i===0?hook:(i===count-1?cta:review));
+ const timingFor=(i)=>{
+  if(count===1){const a=Math.max(2,Math.floor(duration*0.3)),b=Math.max(a+1,Math.floor(duration*0.7));return `ALUR WAKTU DALAM SATU KLIP:\n0–${a} detik — HOOK: tampilkan produk dengan aksi pembuka yang kuat. Teks layar: "${hook}".\n${a}–${b} detik — REVIEW: perlihatkan detail produk yang relevan. Teks layar: "${review}".\n${b}–${duration} detik — CTA: tampilkan hero shot produk. Teks layar: "${cta}".`;}
+  if(i===0)return "ALUR KLIP: Fokus pada hook dan pengenalan produk. Tampilkan produk sejak awal dengan teks hook yang singkat.";
+  if(i===count-1)return "ALUR KLIP: Fokus pada hero shot penutup dan CTA yang mudah dibaca.";
+  return "ALUR KLIP: Fokus pada demonstrasi detail dan spesifikasi produk yang diberikan pengguna.";
+ };
  generatedPrompts=[];
  for(let i=0;i<count;i++){
-  const beat=beats[i],isFirst=i===0,isLast=i===count-1;
-  const text=isFirst?hook:isLast?cta:review;
-  const prompt=`PROMPT VIDEO SCENE ${i+1} — ${beat}\nDurasi klip: ${duration} detik.\nFormat: ${ratio}, ${visual}, kualitas detail tinggi, iklan ${adStyle} untuk ${platform}.\nProduk: ${product} (${category}).\nAksi visual: ${isFirst?"Buka dengan visual yang langsung menarik perhatian. Perlihatkan produk melalui komposisi yang kuat dan berbeda, bukan sekadar zoom biasa.":isLast?"Tampilkan produk secara jelas sebagai hero shot penutup. Sisakan ruang visual untuk CTA dan akhiri dengan komposisi yang meyakinkan.":"Demonstrasikan detail produk melalui aksi yang relevan: perubahan sudut kamera, interaksi model/tangan, close-up tekstur, atau penggunaan produk sesuai jenisnya. Hindari gerakan kamera berulang."}\nFokus narasi/teks: ${text}\nAudio: ${voice}.\n${subjectLock}\n${bgLock}\n${productLock}\n${brandLock}\nCLAIM SAFETY: Gunakan hanya spesifikasi yang dimasukkan pengguna dan jangan menambahkan klaim yang tidak terverifikasi.`;
+  const beat=beats[i];
+  const prompt=`PROMPT VIDEO SCENE ${i+1} — ${beat}\nDurasi klip: ${duration} detik.\nFormat: ${ratio}, ${visual}, kualitas detail tinggi, iklan ${adStyle} untuk ${platform}.\nProduk: ${product} (${category}).\nAKSI VISUAL: ${actionFor(i)}\n${timingFor(i)}\nTEKS / PESAN: ${textFor(i)}\nAudio: ${voice}.\n${subjectLock}\n${bgLock}\n${productLock}\n${brandLock}\nCLAIM SAFETY: Gunakan hanya spesifikasi yang dimasukkan pengguna atau sudah dipastikan. Jangan menambahkan klaim yang tidak terverifikasi.`;
   generatedPrompts.push(prompt);
  }
- const imagePrompts=generatedPrompts.map((p,i)=>"PROMPT GAMBAR KEYFRAME SCENE "+(i+1)+"\nBuat keyframe iklan produk "+product+" untuk scene "+(i+1)+". Gaya "+visual+", rasio "+ratio+", pencahayaan profesional, komposisi "+adStyle+". Ambil momen visual paling kuat dari adegan ini:\n"+p+"\n"+productLock+"\n"+brandLock);
- generatedOutput="SA_NTI_Ai AFFILIATE STUDIO\nMODE PROMPT / SIMULASI LOKAL\n================================\n\nPRODUK: "+product+"\nKATEGORI: "+category+"\nPLATFORM: "+platform+"\nGAYA IKLAN: "+adStyle+"\nVISUAL: "+visual+"\nRASIO: "+ratio+"\nJUMLAH SCENE: "+count+"\nDURASI PER SCENE: "+duration+" detik\nTOTAL DURASI: "+(count*duration)+" detik\nAUDIO: "+voice+"\nSUBJEK: "+subject+"\nBACKGROUND: "+background+"\nBRANDING: "+brandMode+"\n\n1. HOOK\n"+hook+"\n\n2. REVIEW / SPESIFIKASI\n"+review+"\n\n3. STORYBOARD DAN PROMPT VIDEO TERPISAH\n\n"+generatedPrompts.join("\n\n--------------------------------\n\n")+"\n\n4. PROMPT GAMBAR KEYFRAME\n\n"+imagePrompts.join("\n\n--------------------------------\n\n")+"\n\n5. CTA\n"+cta+"\n\n6. CAPTION\nKenali detail "+product+" dan sesuaikan dengan kebutuhanmu. "+cta+"\n\n7. HASHTAG\n#AffiliateIndonesia #ReviewProduk #RekomendasiProduk #RacunBelanja #"+platform.replace(/\s/g,"")+"\n\nCATATAN PENTING\n- Screenshot toko dan foto hanya dipratinjau; sistem ini belum membaca gambar secara otomatis.\n- Unggah sendiri foto referensi ke Google Flow bersama prompt setiap scene.\n- Klaim produk harus sesuai deskripsi toko atau informasi yang sudah kamu pastikan.\n- Jumlah scene dan durasi per scene diatur terpisah.";
+ const imagePrompts=generatedPrompts.map((p,i)=>{
+  const stillAction=count===1?"Pilih satu momen paling kuat yang menggabungkan kesan pembuka dan produk sebagai fokus; jangan menggambarkan rangkaian waktu atau gerakan video.":i===0?"Pilih momen pembuka saat produk pertama kali diperlihatkan.":i===count-1?"Pilih momen hero shot penutup dengan ruang kosong untuk CTA.":"Pilih satu momen close-up saat detail produk sedang didemonstrasikan.";
+  return `PROMPT GAMBAR KEYFRAME SCENE ${i+1}\nBuat SATU GAMBAR DIAM (bukan video) untuk iklan ${product}. Gaya ${visual}, rasio ${ratio}, pencahayaan profesional, komposisi ${adStyle}. ${stillAction}\nSUBJEK: ${subjectLock}\nLATAR: ${bgLock}\nDETAIL PRODUK: Pertahankan bentuk, proporsi, warna, motif, bahan, tekstur, jahitan, aksesori, dan desain asli sesuai foto referensi.\nBRANDING: ${brandLock}\nJangan membuat kolase, beberapa frame, atau urutan adegan. Jangan menambahkan klaim atau detail produk yang tidak terlihat/terverifikasi.`;
+ });
+ generatedOutput="SA_NTI_Ai AFFILIATE STUDIO\nMODE PROMPT / SIMULASI LOKAL — V6\n================================\n\nPRODUK: "+product+"\nKATEGORI: "+category+"\nPLATFORM: "+platform+"\nGAYA IKLAN: "+adStyle+"\nVISUAL: "+visual+"\nRASIO: "+ratio+"\nJUMLAH SCENE: "+count+"\nDURASI PER SCENE: "+duration+" detik\nTOTAL DURASI: "+(count*duration)+" detik\nAUDIO: "+voice+"\nSUBJEK: "+subject+"\nBACKGROUND: "+background+"\nBRANDING: "+brandMode+"\n\n1. HOOK\n"+hook+"\n\n2. REVIEW / SPESIFIKASI\n"+review+"\n\n3. STORYBOARD DAN PROMPT VIDEO TERPISAH\n\n"+generatedPrompts.join("\n\n--------------------------------\n\n")+"\n\n4. PROMPT GAMBAR KEYFRAME — GAMBAR DIAM TERPISAH\n\n"+imagePrompts.join("\n\n--------------------------------\n\n")+"\n\n5. CTA\n"+cta+"\n\n6. CAPTION\nKenali detail "+product+" dan sesuaikan dengan kebutuhanmu. "+cta+"\n\n7. HASHTAG\n#AffiliateIndonesia #ReviewProduk #RekomendasiProduk #RacunBelanja #"+platform.replace(/\s/g,"")+"\n\nCATATAN PENTING\n- Screenshot toko dan foto hanya dipratinjau; sistem ini belum membaca gambar secara otomatis.\n- Unggah foto produk, karakter, dan custom background sendiri ke Google Flow bersama prompt.\n- Klaim produk harus sesuai deskripsi toko atau informasi yang sudah kamu pastikan.\n- Jumlah scene dan durasi per scene diatur terpisah.\n- Untuk 1 scene, Hook, Review, dan CTA dibagi berdasarkan rentang waktu dalam satu klip.";
  document.getElementById("result").textContent=generatedOutput;
  renderSceneResults();
 }
-
 function renderSceneResults(){
  const host=document.getElementById("sceneResults");
  host.innerHTML="";
