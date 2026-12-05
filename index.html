@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA_NTI_Ai Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#101426;color:white}
+header{padding:28px 20px;background:linear-gradient(135deg,#202d52,#45256d)}
+header h1{font-size:30px}
+header p{color:#ddd}
+main{padding:20px;max-width:950px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:#1c243b;border:1px solid #35405e;border-radius:15px;padding:16px;cursor:pointer}
+.card:active{transform:scale(.97)}
+.emoji{font-size:30px}
+.card p{font-size:13px;color:#bbc4dc;line-height:1.5}
+.tag{font-size:11px;color:#b9c8ff}
+.panel{display:none;margin-top:22px;padding:18px;background:#1c243b;border-radius:15px}
+input,textarea,select{width:100%;padding:12px;margin:10px 0;background:#101426;color:white;border:1px solid #56617c;border-radius:8px}
+button{padding:12px 18px;background:#7865ef;color:white;border:0;border-radius:8px;margin:5px 3px;cursor:pointer}
+#result{white-space:pre-wrap;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:30px;color:#999;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div>YOUR ALL-IN-ONE AI CREATIVE PLATFORM</div>
+<h1>SA_NTI_Ai Studio</h1>
+<p>Satu studio untuk membuat cerita, video, iklan, dan materi kreatif dengan AI.</p>
+</header>
+
+<main>
+<h2>Pilih Generator AI</h2>
+
+<div class="grid">
+<div class="card" onclick="openGenerator('Drama AI','Buat serial drama dari ide cerita kamu.')">
+<div class="emoji">🎬</div><h3>Drama AI</h3>
+<p>Buat cerita serial, karakter, episode, dan storyboard.</p>
+<span class="tag">MULAI DRAMA</span>
+</div>
+
+<div class="card" onclick="openGenerator('Affiliate AI','Buat konsep iklan dari produk kamu.')">
+<div class="emoji">🛍️</div><h3>Affiliate AI</h3>
+<p>Konten promosi TikTok, Shopee, dan Instagram.</p>
+<span class="tag">MULAI AFFILIATE</span>
+</div>
+
+<div class="card" onclick="openGenerator('Cerita Pendek AI','Buat cerita pendek berbagai genre.')">
+<div class="emoji">📖</div><h3>Cerita Pendek AI</h3>
+<p>Fabel, horor, fantasi, dan petualangan.</p>
+<span class="tag">MULAI STORY</span>
+</div>
+
+<div class="card" onclick="openGenerator('ASMR AI','Buat konten relaksasi.')">
+<div class="emoji">🌧️</div><h3>ASMR AI</h3>
+<p>Suara alam, hujan, air, dan relaksasi.</p>
+<span class="tag">MULAI ASMR</span>
+</div>
+
+<div class="card" onclick="openGenerator('Cooking AI','Buat resep dan konsep video memasak.')">
+<div class="emoji">🍳</div><h3>Cooking AI</h3>
+<p>Resep, bahan, dan langkah memasak.</p>
+<span class="tag">MULAI COOKING</span>
+</div>
+
+<div class="card" onclick="openGenerator('Worksheet Anak AI','Buat materi belajar anak.')">
+<div class="emoji">🧩</div><h3>Worksheet Anak AI</h3>
+<p>Materi edukasi PAUD, TK, dan SD.</p>
+<span class="tag">MULAI WORKSHEET</span>
+</div>
+</div>
+
+<section class="panel" id="generator">
+<h2 id="generatorTitle">Generator AI</h2>
+<p id="generatorDescription"></p>
+
+<label>Ide atau kebutuhan kamu:</label>
+<textarea id="idea" rows="4" placeholder="Tuliskan ide kamu di sini..."></textarea>
+
+<label>Gaya visual:</label>
+<select id="style">
+<option>Realistic</option>
+<option>Cinematic</option>
+<option>Anime</option>
+<option>3D</option>
+<option>Cartoon</option>
+</select>
+
+<button onclick="createDraft()">Buat Konsep</button>
+<button onclick="closeGenerator()">Tutup</button>
+<div id="result"></div>
+</section>
+</main>
+
+<footer>
+SA_NTI_Ai Studio © 2026<br>
+Your All-in-One AI Creative Platform
+</footer>
+
+<script>
+let selectedGenerator="";
+
+function openGenerator(name,description){
+selectedGenerator=name;
+document.getElementById("generatorTitle").textContent=name;
+document.getElementById("generatorDescription").textContent=description;
+document.getElementById("generator").style.display="block";
+document.getElementById("result").textContent="";
+document.getElementById("generator").scrollIntoView({behavior:"smooth"});
+}
+
+function closeGenerator(){
+document.getElementById("generator").style.display="none";
+}
+
+function createDraft(){
+const idea=document.getElementById("idea").value.trim();
+const style=document.getElementById("style").value;
+
+if(!idea){
+alert("Silakan tuliskan ide terlebih dahulu.");
+return;
+}
+
+document.getElementById("result").textContent=
+"KONSEP "+selectedGenerator.toUpperCase()+
+"\n\nIde: "+idea+
+"\nGaya visual: "+style+
+"\n\nKonsep awal berhasil dibuat. Integrasi layanan AI akan dilakukan pada tahap berikutnya.";
+}
+</script>
+
+</body>
+</html>
