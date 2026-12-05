@@ -76,7 +76,14 @@ footer{text-align:center;padding:30px;color:#999;font-size:12px}
 <div id="affiliateForm" style="display:none">
 <label>Nama produk</label>
 <input id="product" placeholder="Contoh: Sepatu Sneakers Pria">
+<label>Upload Foto Referensi Produk</label>
+<input type="file" id="productImage" accept="image/*" onchange="previewProductImage(event)">
 
+<div id="imagePreviewBox" style="display:none;margin:10px 0 18px">
+  <p class="small">Preview foto produk:</p>
+  <img id="imagePreview" style="width:100%;max-width:300px;border-radius:12px;border:1px solid #56617c" alt="Preview foto produk">
+  <button type="button" onclick="removeProductImage()">Hapus Foto</button>
+</div>
 <label>Kategori produk</label>
 <select id="category">
 <option>All</option><option>Fashion</option><option>Elektronik</option>
@@ -225,7 +232,31 @@ const output=
 
 document.getElementById("result").textContent=output;
 }
+function previewProductImage(event){
+  const file = event.target.files[0];
+  if(!file) return;
 
+  if(!file.type.startsWith("image/")){
+    alert("Pilih file gambar.");
+    event.target.value="";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    document.getElementById("imagePreview").src=e.target.result;
+    document.getElementById("imagePreviewBox").style.display="block";
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function removeProductImage(){
+  document.getElementById("productImage").value="";
+  document.getElementById("imagePreview").src="";
+  document.getElementById("imagePreviewBox").style.display="none";
+}
 function copyResult(){
 const text=document.getElementById("result").textContent;
 if(!text){alert("Belum ada hasil untuk disalin.");return;}
