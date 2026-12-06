@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA_NTI_Ai Studio V7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#101426;color:#fff}
+header{padding:28px 20px;background:linear-gradient(135deg,#202d52,#45256d)}
+header h1{font-size:30px;margin:12px 0}header p{color:#ddd;line-height:1.5}
+main{padding:20px;max-width:1000px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:#1c243b;border:1px solid #35405e;border-radius:15px;padding:16px;cursor:pointer}
+.card:active{transform:scale(.98)}.emoji{font-size:30px}.card p{font-size:13px;color:#bbc4dc;line-height:1.5}
+.tag{font-size:11px;color:#b9c8ff}.panel{display:none;margin-top:22px;padding:18px;background:#1c243b;border-radius:15px}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 14px;background:#101426;color:white;border:1px solid #56617c;border-radius:8px}
+label{display:block;font-size:14px;color:#dce3fa;margin-top:8px}button{padding:12px 16px;background:#7865ef;color:white;border:0;border-radius:8px;margin:5px 3px;cursor:pointer}
+button.secondary{background:#35405e}button:active{opacity:.8}.result{white-space:pre-wrap;line-height:1.6;margin-top:15px;background:#101426;padding:15px;border-radius:10px;overflow-wrap:anywhere}
+.small{font-size:12px;color:#bbc4dc;line-height:1.5}.fieldgroup{border:1px solid #35405e;border-radius:10px;padding:12px;margin:14px 0}
+.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.checkgrid label{display:flex;align-items:center;gap:7px;margin:0;font-size:13px}.checkgrid input{width:auto;margin:0}
+.preview{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.preview img{width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid #56617c}
+footer{text-align:center;padding:30px;color:#999;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:420px){header h1{font-size:25px}.checkgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div>YOUR ALL-IN-ONE AI CREATIVE PLATFORM</div>
+<h1>SA_NTI_Ai Studio</h1>
+<p>Satu studio untuk membuat cerita, video, iklan, dan materi kreatif dengan AI.</p>
+</header>
+<main>
+<h2>Pilih Generator AI</h2>
+<div class="grid">
+<div class="card" onclick="openGenerator('Drama AI','Buat serial drama dari ide cerita kamu.')"><div class="emoji">🎬</div><h3>Drama AI</h3><p>Buat cerita serial, karakter, episode, dan storyboard.</p><span class="tag">MULAI DRAMA</span></div>
+<div class="card" onclick="openGenerator('Affiliate AI','Satu generator untuk berbagai jenis produk affiliate.')"><div class="emoji">🛍️</div><h3>Affiliate AI</h3><p>Pilih kategori produk, lalu buat iklan dan prompt video.</p><span class="tag">MULAI AFFILIATE</span></div>
+<div class="card" onclick="openGenerator('Worksheet Anak AI','Buat materi belajar anak.')"><div class="emoji">🧩</div><h3>Worksheet Anak</h3><p>Materi edukasi PAUD, TK, dan SD.</p><span class="tag">MULAI WORKSHEET</span></div>
+<div class="card" onclick="openGenerator('Cerita Pendek AI','Buat cerita pendek berbagai genre.')"><div class="emoji">📖</div><h3>Cerita Pendek AI</h3><p>Fabel, horor, fantasi, dan petualangan.</p><span class="tag">MULAI STORY</span></div>
+<div class="card" onclick="openGenerator('ASMR AI','Buat konten relaksasi.')"><div class="emoji">🌧️</div><h3>ASMR AI</h3><p>Suara alam, hujan, air, dan relaksasi.</p><span class="tag">MULAI ASMR</span></div>
+<div class="card" onclick="openGenerator('Cooking AI','Buat resep dan konsep video memasak.')"><div class="emoji">🍳</div><h3>Cooking AI</h3><p>Resep, bahan, dan langkah memasak.</p><span class="tag">MULAI COOKING</span></div>
+</div>
+<p class="small" style="margin-top:14px">Enam generator utama tersedia. Affiliate AI menggunakan satu formulir dengan pilihan cepat kategori produk di dalamnya.</p>
+
+<section class="panel" id="generator">
+<h2 id="generatorTitle">Generator AI</h2><p id="generatorDescription"></p>
+<div id="affiliateForm" style="display:none">
+<div class="fieldgroup" style="border-color:#7865ef">
+<h3>⚡ Pilihan Cepat Affiliate</h3>
+<p class="small">Pilih jenis produk agar kategori dan kelompok spesifikasi lebih cepat disesuaikan. Semua pilihan tetap menggunakan satu Affiliate AI.</p>
+<label>Jenis produk affiliate</label>
+<select id="affiliatePreset" onchange="applyAffiliatePreset()">
+<option value="">Pilih jenis produk...</option>
+<option value="tas">Aff Tas</option>
+<option value="sepatu">Aff Sepatu / Sandal</option>
+<option value="gadget">Aff Gadget / Elektronik</option>
+<option value="rumah">Aff Alat dan Perlengkapan Rumah Tangga</option>
+<option value="sekolah">Aff Perlengkapan Sekolah</option>
+</select>
+<p class="small" id="presetHint">Pilihan ini membantu mengatur kategori produk. Kamu tetap bisa mengubah kategori dan spesifikasi secara manual.</p>
+</div>
+<div class="fieldgroup">
+<h3>1. Informasi Produk</h3>
+<label>Nama produk</label><input id="product" placeholder="Contoh: Sepatu Sneakers Pria">
+<label>Kategori produk</label>
+<select id="category">
+<option>All Product</option><option>Pakaian wanita</option><option>Pakaian pria</option><option>Outfit wanita</option><option>Outfit pria</option><option>Sepatu/Sandal</option><option>Sepatu wanita</option><option>Sepatu pria</option><option>Sandal wanita</option><option>Sandal pria</option><option>Tas dan aksesoris</option><option>Gadget dan elektronik</option><option>Kecantikan</option><option>Alat dan perlengkapan rumah tangga</option><option>Rumah tangga</option><option>Perlengkapan sekolah anak-anak</option><option>Produk lainnya</option>
+</select>
+<label>Platform</label><select id="platform"><option>All</option><option>TikTok Shop</option><option>Shopee Video</option><option>Instagram Reels</option></select>
+<label>Gaya iklan</label><select id="adStyle"><option>Mixed</option><option>Premium / High-End</option><option>Review Natural</option><option>Cinematic</option><option>Soft Selling</option><option>Hard Selling</option></select>
+<label>Gaya visual</label><select id="visual"><option>Realistic</option><option>Cinematic</option><option>3D</option><option>Anime</option><option>Cartoon</option></select>
+<label>Rasio video</label><select id="ratio"><option>9:16</option><option>16:9</option><option>1:1</option></select>
+</div>
+
+<div class="fieldgroup">
+<h3>2. Foto Referensi</h3>
+<label>Upload foto produk (maksimal 7 foto)</label><input type="file" id="productImages" accept="image/*" multiple>
+<div class="preview" id="productPreview"></div>
+<label>Upload screenshot deskripsi/spesifikasi toko (maksimal 20 gambar)</label><input type="file" id="storeShots" accept="image/*" multiple>
+<div class="preview" id="storePreview"></div>
+<p class="small">Gambar hanya ditampilkan sebagai preview di browser. Website ini belum membaca isi gambar secara otomatis (OCR/AI Vision). Masukkan informasi pentingnya juga pada kolom spesifikasi.</p>
+</div>
+
+<div class="fieldgroup">
+<h3>3. Subjek dan Karakter</h3>
+<label>Tampilan iklan</label><select id="subjectMode"><option>Master Character (model)</option><option>Hands only (tangan saja)</option><option>Feet only (kaki saja)</option><option>Product only (produk saja)</option></select>
+<label>Jenis Master Character</label><select id="characterGender"><option>Wanita</option><option>Pria</option></select>
+<label>Detail karakter / pose (opsional)</label><input id="characterNotes" placeholder="Contoh: wajah tertutup HP, outfit netral, tangan memakai jam">
+<label>Upload foto Master Character (opsional)</label><input type="file" id="characterImage" accept="image/*">
+<div class="preview" id="characterPreview"></div>
+</div>
+
+<div class="fieldgroup">
+<h3>4. Background dan Branding Produk</h3>
+<label>Pilihan background</label><select id="background"><option>Otomatis sesuai kategori produk</option><option>Showroom / toko sepatu</option><option>Butik / fashion store</option><option>Fashion mall</option><option>Butik tas dan aksesoris</option><option>Studio produk minimalis</option><option>Dapur / rumah modern</option><option>Beauty studio</option><option>Meja kerja modern</option><option>Outdoor natural</option><option>Custom background</option></select>
+<label>Upload custom background (opsional)</label><input type="file" id="backgroundImage" accept="image/*">
+<div class="preview" id="backgroundPreview"></div>
+<label>Catatan background</label><input id="backgroundNotes" placeholder="Contoh: interior beige, rak kayu, cahaya jendela">
+<label>Logo / tulisan pada produk</label><select id="brandMode"><option>Ikuti logo/tulisan pada foto produk</option><option>Nama brand khusus</option><option>No Logo — produk polos</option></select>
+<label>Nama brand khusus (jika dipilih)</label><input id="brandName" placeholder="Tuliskan ejaan brand dengan benar">
+<label>Upload referensi logo (opsional)</label><input type="file" id="brandImage" accept="image/*">
+<div class="preview" id="brandPreview"></div>
+</div>
+
+<div class="fieldgroup">
+<h3>5. Fitur dan Spesifikasi Produk</h3>
+<p class="small">Pilih hanya fitur yang benar-benar dimiliki produk. Jangan gunakan klaim yang belum dipastikan.</p>
+<div id="featureGroups"></div>
+<label>Detail dari deskripsi toko / spesifikasi yang sudah dipastikan</label><textarea id="benefit" rows="3" placeholder="Masukkan bahan, ukuran, warna, fitur, isi paket, dan detail yang benar-benar diketahui..."></textarea>
+<label>Fitur tambahan yang kamu ketahui (opsional)</label><textarea id="customFeatures" rows="2" placeholder="Tambahkan fitur lain yang sudah kamu pastikan..."></textarea>
+</div>
+
+<div class="fieldgroup">
+<h3>6. Pengaturan Video</h3>
+<label>Durasi setiap scene</label><select id="sceneDuration"><option value="5">5 detik</option><option value="6">6 detik</option><option value="8">8 detik</option><option value="10" selected>10 detik</option><option value="15">15 detik</option></select>
+<label>Jumlah scene (terpisah dari durasi)</label><select id="sceneCount"><option value="1">1 scene</option><option value="2">2 scene</option><option value="3" selected>3 scene</option><option value="4">4 scene</option><option value="5">5 scene</option></select>
+<label>Voice over</label><select id="voice"><option>Tanpa Voice Over, teks saja</option><option>Narasi suara wanita</option><option>Narasi suara pria</option><option>Dialog karakter</option></select>
+<label>CTA / ajakan membeli</label><input id="cta" value="Tertarik sama produknya? Cek detailnya di TikTok Shop 👀">
+</div>
+<button onclick="createAffiliate()">Buat Konten Affiliate</button>
+<button class="secondary" type="button" onclick="copyResult()">📋 Salin Semua Hasil</button>
+<button class="secondary" type="button" onclick="copyAllPrompts()">🎬 Salin Semua Prompt Scene</button>
+<p class="small">Mode prompt / simulasi lokal. Hasil berupa draft prompt, bukan video yang dirender AI. Foto referensi tidak otomatis dikirim ke Google Flow.</p>
+</div>
+
+<div id="generalForm">
+<label>Ide atau kebutuhan kamu:</label><textarea id="idea" rows="4" placeholder="Tuliskan ide kamu di sini..."></textarea>
+<label>Gaya visual:</label><select id="style"><option>Realistic</option><option>Cinematic</option><option>Anime</option><option>3D</option><option>Cartoon</option></select>
+<button onclick="createDraft()">Buat Konsep</button>
+</div>
+<button class="secondary" onclick="closeGenerator()">Tutup</button>
+<div id="result" class="result"></div>
+<div id="sceneResults" style="margin-top:16px"></div>
+</section>
+</main>
+<footer>SA_NTI_Ai Studio © 2026<br>Your All-in-One AI Creative Platform</footer>
+
+<script>
+let selectedGenerator="", generatedOutput="", generatedPrompts=[];
+const featureData={
+"Tas dan fashion":["Bahan premium","Kompartemen / banyak ruang","Resleting kuat","Tali dapat disesuaikan","Desain ringan","Mudah dipadukan","Anti air","Tahan gores","Bahan nyaman","Jahitan rapi","Tidak mudah kusut"],
+"Kecantikan/Skincare":["Melembapkan","Cepat meresap","Tidak lengket","Aroma lembut","Tekstur ringan","Mudah digunakan"],
+"Jam tangan":["Tampilan elegan","Tali dapat disesuaikan","Angka mudah dibaca","Desain minimalis","Fitur tanggal","Tahan air (hanya jika terverifikasi)"],
+"Sepatu/sandal":["Sol empuk","Anti-slip","Breathable","Ringan","Bahan fleksibel","Jahitan rapi","Mudah dipakai"],
+"Gadget/elektronik":["Baterai tahan lama","Pengisian cepat","Tahan benturan","Desain ringkas","Mudah dioperasikan","Kompatibilitas perangkat"],
+"Umum":["Anti air","Tahan gores","Mudah dibawa","Desain minimalis","Material kokoh"],
+"Alat dan perlengkapan rumah tangga":["Mudah dibersihkan","Multifungsi","Tahan panas (jika terverifikasi)","Hemat tempat","Praktis digunakan","Mudah disimpan"],
+"Perlengkapan sekolah anak-anak":["Ringan dibawa","Mudah digunakan","Kompartemen penyimpanan","Bahan mudah dibersihkan","Desain menarik","Ukuran sesuai kebutuhan anak"]
+};
+function renderFeatures(){
+ const host=document.getElementById("featureGroups");
+ host.innerHTML="";
+ Object.entries(featureData).forEach(([group,items],i)=>{
+  const wrap=document.createElement("div");
+  wrap.style.cssText="border:1px solid #35405e;border-radius:10px;margin:9px 0;overflow:hidden";
+  const toggle=document.createElement("button");
+  toggle.type="button";
+  toggle.className="secondary";
+  toggle.style.cssText="width:100%;margin:0;text-align:left;display:flex;justify-content:space-between;align-items:center;border-radius:0;padding:13px";
+  toggle.setAttribute("aria-expanded","false");
+  const title=document.createElement("span");
+  title.textContent=group+" ("+items.length+" pilihan)";
+  const arrow=document.createElement("span");
+  arrow.textContent="＋";
+  toggle.append(title,arrow);
+  const grid=document.createElement("div");
+  grid.className="checkgrid";
+  grid.style.cssText="display:none;padding:12px;margin:0";
+  items.forEach(item=>{
+   const lab=document.createElement("label");
+   const cb=document.createElement("input");
+   cb.type="checkbox";cb.value=item;cb.name="feature";
+   lab.append(cb,document.createTextNode(item));grid.append(lab);
+  });
+  toggle.addEventListener("click",()=>{
+   const opening=grid.style.display==="none";
+   grid.style.display=opening?"grid":"none";
+   toggle.setAttribute("aria-expanded",String(opening));
+   arrow.textContent=opening?"－":"＋";
+  });
+  wrap.append(toggle,grid);host.append(wrap);
+ });
+}
+renderFeatures();
+function applyAffiliatePreset(){
+ const preset=document.getElementById("affiliatePreset").value;
+ const category=document.getElementById("category");
+ const hint=document.getElementById("presetHint");
+ const presets={
+  tas:{category:"Tas dan aksesoris",hint:"Kategori Tas dan aksesoris dipilih. Kelompok Tas dan fashion tersedia pada bagian Fitur dan Spesifikasi."},
+  sepatu:{category:"Sepatu/Sandal",hint:"Kategori Sepatu/Sandal dipilih. Gunakan kelompok Sepatu/sandal untuk memilih fitur produk."},
+            gadget:{category:"Gadget dan elektronik",hint:"Kategori Gadget dan elektronik dipilih. Kelompok Gadget/elektronik tersedia pada bagian Fitur dan Spesifikasi."},
+  rumah:{category:"Alat dan perlengkapan rumah tangga",hint:"Kategori Alat dan perlengkapan rumah tangga dipilih. Kelompok spesifikasi rumah tangga tersedia di bawah."},
+  sekolah:{category:"Perlengkapan sekolah anak-anak",hint:"Kategori Perlengkapan sekolah anak-anak dipilih. Kelompok perlengkapan sekolah tersedia di bawah."}
+ };
+ if(!preset){hint.textContent="Pilihan ini membantu mengatur kategori produk. Kamu tetap bisa mengubah kategori dan spesifikasi secara manual.";return;}
+ const chosen=presets[preset];
+ category.value=chosen.category;
+ hint.textContent=chosen.hint;
+}
+function openGenerator(name,description){
+ selectedGenerator=name;document.getElementById("generatorTitle").textContent=name;
+ document.getElementById("generatorDescription").textContent=description;
+ document.getElementById("generator").style.display="block";document.getElementById("result").textContent="";
+ const aff=name==="Affiliate AI";document.getElementById("affiliateForm").style.display=aff?"block":"none";
+ document.getElementById("generalForm").style.display=aff?"none":"block";
+ document.getElementById("generator").scrollIntoView({behavior:"smooth"});
+}
+function closeGenerator(){document.getElementById("generator").style.display="none"}
+function createDraft(){
+ const idea=document.getElementById("idea").value.trim(),style=document.getElementById("style").value;
+ if(!idea){alert("Silakan tuliskan ide terlebih dahulu.");return}
+ document.getElementById("result").textContent="KONSEP "+selectedGenerator.toUpperCase()+"\n\nIde: "+idea+"\nGaya visual: "+style+"\n\nKonsep awal berhasil dibuat. Ini masih mode simulasi Rp0.";
+}
+function previewFiles(inputId,previewId,max){
+ const input=document.getElementById(inputId),files=[...input.files];
+ if(files.length>max){alert("Maksimal "+max+" gambar.");input.value="";document.getElementById(previewId).innerHTML="";return}
+ const box=document.getElementById(previewId);box.innerHTML="";
+ files.forEach(file=>{if(!file.type.startsWith("image/"))return;const img=document.createElement("img");img.alt="Preview";img.src=URL.createObjectURL(file);box.append(img)});
+}
+function previewSingle(inputId,previewId){
+ const input=document.getElementById(inputId),box=document.getElementById(previewId);box.innerHTML="";
+ const f=input.files[0];if(f&&f.type.startsWith("image/")){const img=document.createElement("img");img.src=URL.createObjectURL(f);box.append(img)}
+}
+document.getElementById("productImages").addEventListener("change",()=>previewFiles("productImages","productPreview",7));
+document.getElementById("storeShots").addEventListener("change",()=>previewFiles("storeShots","storePreview",20));
+["characterImage","backgroundImage","brandImage"].forEach(id=>document.getElementById(id).addEventListener("change",()=>previewSingle(id,id.replace("Image","Preview"))));
+function createAffiliate(){
+ const val=id=>document.getElementById(id).value.trim();
+ const product=val("product");if(!product){alert("Masukkan nama produk terlebih dahulu.");return}
+ const category=val("category"),platform=val("platform"),adStyle=val("adStyle"),visual=val("visual"),ratio=val("ratio");
+ const duration=Number(val("sceneDuration")),count=Number(val("sceneCount")),voice=val("voice"),cta=val("cta");
+ const benefit=val("benefit"),custom=val("customFeatures");
+ const selected=[...document.querySelectorAll('input[name="feature"]:checked')].map(x=>x.value);
+ const allFeatures=[...selected,benefit,custom].filter(Boolean).join("; ");
+ const subject=val("subjectMode"),gender=val("characterGender"),characterNotes=val("characterNotes");
+ const background=val("background"),backgroundNotes=val("backgroundNotes");
+ const brandMode=val("brandMode"),brandName=val("brandName");
+ const hook="Sedang mencari "+product+"? Lihat detailnya sebelum menentukan pilihan.";
+ const review=allFeatures||"Perlihatkan bentuk, bahan, tekstur, warna, dan detail produk sesuai foto referensi.";
+ const productLock="PRODUCT CONSISTENCY LOCK: Gunakan foto referensi sebagai acuan utama. Pertahankan bentuk, proporsi, warna, motif, bahan, tekstur, jahitan, aksesori, logo, tulisan, posisi detail, dan desain asli. Jangan mengarang fitur, mengganti warna/model, atau menambahkan bagian yang tidak ada.";
+ const brandLock=brandMode==="No Logo — produk polos"?"BRANDING LOCK: Produk harus polos tanpa logo, tulisan, watermark, atau merek tambahan.":brandMode==="Nama brand khusus"?"BRANDING LOCK: Tampilkan nama brand persis: "+(brandName||"[nama brand belum diisi]")+". Jangan ubah ejaan, bentuk, warna, dan penempatannya; ikuti referensi logo bila tersedia.":"BRANDING LOCK: Ikuti logo dan tulisan yang benar-benar terlihat pada foto referensi. Pertahankan ejaan, bentuk, warna, ukuran relatif, dan posisi. Jangan menciptakan logo baru.";
+ const subjectLock=subject==="Master Character (model)"?"SUBJECT LOCK: Gunakan satu "+gender+" sebagai model utama dan pertahankan identitas, wajah, rambut, proporsi, pakaian, serta aksesori di semua scene. "+characterNotes:subject==="Hands only (tangan saja)"?"SUBJECT LOCK: Hanya tampilkan tangan yang memegang atau mendemonstrasikan produk. Jangan tampilkan wajah atau tubuh penuh. "+characterNotes:subject==="Feet only (kaki saja)"?"SUBJECT LOCK: Hanya tampilkan kaki saat mengenakan atau memperlihatkan produk. Pastikan anatomi kaki dan arah sepatu benar. "+characterNotes:"SUBJECT LOCK: Produk saja sebagai fokus. Jangan tampilkan manusia, tangan, kaki, atau model.";
+ const bgLock="BACKGROUND LOCK: Gunakan latar "+background+". "+backgroundNotes+" Pertahankan lokasi, tata letak, warna, properti, dan arah pencahayaan yang konsisten di seluruh scene. Jika menggunakan custom background, jadikan gambar latar yang diunggah sebagai acuan dan jangan mengganti lokasinya.";
+ const beats=count===1?["HOOK + REVIEW + CTA"]:count===2?["HOOK + REVIEW","DETAIL + CTA"]:count===3?["HOOK","REVIEW / DETAIL","CTA"]:count===4?["HOOK","PENGENALAN PRODUK","DETAIL / KEUNGGULAN","CTA"]:["HOOK","PENGENALAN","DETAIL UTAMA","DETAIL TAMBAHAN","CTA"];
+ const actionFor=(i)=>{
+  if(subject==="Hands only (tangan saja)" && /tas|bag/i.test(product)){
+   return i===0?"Tangan wanita masuk ke frame dengan gerakan elegan, mengangkat tas dan memperlihatkan siluet serta bagian depan tas. Gunakan gerakan kamera halus dan komposisi editorial, bukan zoom monoton.":i===count-1?"Tangan wanita merapikan posisi tas lalu menahannya dalam hero shot yang jelas. Sisakan ruang kosong untuk teks CTA.":"Tangan wanita mendemonstrasikan detail tas secara berurutan, seperti mengatur tali, membuka kompartemen, atau memperlihatkan tekstur. Lakukan hanya pada bagian yang benar-benar ada pada produk.";
+  }
+  return i===0?"Buka dengan aksi visual yang menarik dan langsung memperlihatkan bentuk utama produk.":i===count-1?"Tampilkan produk sebagai hero shot penutup dengan ruang visual untuk CTA.":"Demonstrasikan detail produk melalui interaksi yang relevan, perubahan sudut kamera, dan close-up tekstur. Hindari gerakan kamera berulang.";
+ };
+ const textFor=(i)=>count===1?"HOOK: "+hook+"\nREVIEW: "+review+"\nCTA: "+cta:(i===0?hook:(i===count-1?cta:review));
+ const timingFor=(i)=>{
+  if(count===1){const a=Math.max(2,Math.floor(duration*0.3)),b=Math.max(a+1,Math.floor(duration*0.7));return `ALUR WAKTU DALAM SATU KLIP:\n0–${a} detik — HOOK: tampilkan produk dengan aksi pembuka yang kuat. Teks layar: "${hook}".\n${a}–${b} detik — REVIEW: perlihatkan detail produk yang relevan. Teks layar: "${review}".\n${b}–${duration} detik — CTA: tampilkan hero shot produk. Teks layar: "${cta}".`;}
+  if(i===0)return "ALUR KLIP: Fokus pada hook dan pengenalan produk. Tampilkan produk sejak awal dengan teks hook yang singkat.";
+  if(i===count-1)return "ALUR KLIP: Fokus pada hero shot penutup dan CTA yang mudah dibaca.";
+  return "ALUR KLIP: Fokus pada demonstrasi detail dan spesifikasi produk yang diberikan pengguna.";
+ };
+ generatedPrompts=[];
+ for(let i=0;i<count;i++){
+  const beat=beats[i];
+  const prompt=`PROMPT VIDEO SCENE ${i+1} — ${beat}\nDurasi klip: ${duration} detik.\nFormat: ${ratio}, ${visual}, kualitas detail tinggi, iklan ${adStyle} untuk ${platform}.\nProduk: ${product} (${category}).\nAKSI VISUAL: ${actionFor(i)}\n${timingFor(i)}\nTEKS / PESAN: ${textFor(i)}\nAudio: ${voice}.\n${subjectLock}\n${bgLock}\n${productLock}\n${brandLock}\nCLAIM SAFETY: Gunakan hanya spesifikasi yang dimasukkan pengguna atau sudah dipastikan. Jangan menambahkan klaim yang tidak terverifikasi.`;
+  generatedPrompts.push(prompt);
+ }
+ const imagePrompts=generatedPrompts.map((p,i)=>{
+  const stillAction=count===1?"Pilih satu momen paling kuat yang menggabungkan kesan pembuka dan produk sebagai fokus; jangan menggambarkan rangkaian waktu atau gerakan video.":i===0?"Pilih momen pembuka saat produk pertama kali diperlihatkan.":i===count-1?"Pilih momen hero shot penutup dengan ruang kosong untuk CTA.":"Pilih satu momen close-up saat detail produk sedang didemonstrasikan.";
+  return `PROMPT GAMBAR KEYFRAME SCENE ${i+1}\nBuat SATU GAMBAR DIAM (bukan video) untuk iklan ${product}. Gaya ${visual}, rasio ${ratio}, pencahayaan profesional, komposisi ${adStyle}. ${stillAction}\nSUBJEK: ${subjectLock}\nLATAR: ${bgLock}\nDETAIL PRODUK: Pertahankan bentuk, proporsi, warna, motif, bahan, tekstur, jahitan, aksesori, dan desain asli sesuai foto referensi.\nBRANDING: ${brandLock}\nJangan membuat kolase, beberapa frame, atau urutan adegan. Jangan menambahkan klaim atau detail produk yang tidak terlihat/terverifikasi.`;
+ });
+ generatedOutput="SA_NTI_Ai AFFILIATE STUDIO\nMODE PROMPT / SIMULASI LOKAL — V7\n================================\n\nPRODUK: "+product+"\nKATEGORI: "+category+"\nPLATFORM: "+platform+"\nGAYA IKLAN: "+adStyle+"\nVISUAL: "+visual+"\nRASIO: "+ratio+"\nJUMLAH SCENE: "+count+"\nDURASI PER SCENE: "+duration+" detik\nTOTAL DURASI: "+(count*duration)+" detik\nAUDIO: "+voice+"\nSUBJEK: "+subject+"\nBACKGROUND: "+background+"\nBRANDING: "+brandMode+"\n\n1. HOOK\n"+hook+"\n\n2. REVIEW / SPESIFIKASI\n"+review+"\n\n3. STORYBOARD DAN PROMPT VIDEO TERPISAH\n\n"+generatedPrompts.join("\n\n--------------------------------\n\n")+"\n\n4. PROMPT GAMBAR KEYFRAME — GAMBAR DIAM TERPISAH\n\n"+imagePrompts.join("\n\n--------------------------------\n\n")+"\n\n5. CTA\n"+cta+"\n\n6. CAPTION\nKenali detail "+product+" dan sesuaikan dengan kebutuhanmu. "+cta+"\n\n7. HASHTAG\n#AffiliateIndonesia #ReviewProduk #RekomendasiProduk #RacunBelanja #"+platform.replace(/\s/g,"")+"\n\nCATATAN PENTING\n- Screenshot toko dan foto hanya dipratinjau; sistem ini belum membaca gambar secara otomatis.\n- Unggah foto produk, karakter, dan custom background sendiri ke Google Flow bersama prompt.\n- Klaim produk harus sesuai deskripsi toko atau informasi yang sudah kamu pastikan.\n- Jumlah scene dan durasi per scene diatur terpisah.\n- Untuk 1 scene, Hook, Review, dan CTA dibagi berdasarkan rentang waktu dalam satu klip.";
+ document.getElementById("result").textContent=generatedOutput;
+ renderSceneResults();
+}
+function renderSceneResults(){
+ const host=document.getElementById("sceneResults");
+ host.innerHTML="";
+ if(!generatedPrompts.length)return;
+ const heading=document.createElement("h3");
+ heading.textContent="PROMPT VIDEO PER SCENE — SALIN SATU PER SATU";
+ host.append(heading);
+ generatedPrompts.forEach((prompt,index)=>{
+  const card=document.createElement("div");
+  card.style.cssText="background:#1c243b;border:1px solid #35405e;border-radius:12px;padding:14px;margin:12px 0";
+  const title=document.createElement("h4");
+  title.textContent="SCENE "+(index+1);
+  title.style.margin="0 0 8px";
+  const detail=document.createElement("p");
+  detail.className="small";
+  detail.textContent="Durasi "+document.getElementById("sceneDuration").value+" detik";
+  const content=document.createElement("div");
+  content.className="result";
+  content.textContent=prompt;
+  content.style.marginTop="8px";
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent="📋 Salin Video Scene "+(index+1);
+  button.addEventListener("click",()=>copyScene(index));
+  card.append(title,detail,content,button);
+  host.append(card);
+ });
+}
+
+function copyScene(index){
+ const prompt=generatedPrompts[index];
+ if(!prompt){alert("Prompt scene belum tersedia.");return}
+ copyText(prompt,"Prompt Scene "+(index+1));
+}
+async function copyText(text,label){
+ if(!text){alert("Buat konten terlebih dahulu.");return}
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+   alert(label+" berhasil disalin!");
+   return;
+  }
+ }catch(error){}
+ try{
+  const area=document.createElement("textarea");
+  area.value=text;
+  area.setAttribute("readonly","");
+  area.style.position="fixed";
+  area.style.top="0";
+  area.style.left="-9999px";
+  area.style.opacity="0";
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  area.setSelectionRange(0,area.value.length);
+  const copied=document.execCommand("copy");
+  document.body.removeChild(area);
+  if(copied){alert(label+" berhasil disalin!");return;}
+ }catch(error){}
+ showManualCopy(text,label);
+}
+function showManualCopy(text,label){
+ const old=document.getElementById("manualCopyOverlay");
+ if(old)old.remove();
+ const overlay=document.createElement("div");
+ overlay.id="manualCopyOverlay";
+ overlay.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;";
+ const panel=document.createElement("div");
+ panel.style.cssText="width:100%;max-width:640px;max-height:90vh;overflow:auto;background:#1c243b;color:#fff;border:1px solid #64748b;border-radius:14px;padding:16px;box-sizing:border-box;";
+ const heading=document.createElement("h3");
+ heading.textContent="Salin manual — "+label;
+ heading.style.cssText="margin:0 0 8px;font-size:18px;";
+ const note=document.createElement("p");
+ note.textContent="Tekan lama pada teks di bawah, pilih Pilih semua, lalu pilih Salin.";
+ note.style.cssText="font-size:14px;line-height:1.5;margin:0 0 10px;";
+ const area=document.createElement("textarea");
+ area.value=text;
+ area.readOnly=true;
+ area.setAttribute("aria-label","Teks prompt untuk disalin");
+ area.style.cssText="display:block;width:100%;height:45vh;min-height:220px;box-sizing:border-box;background:#fff;color:#111827;border:1px solid #94a3b8;border-radius:8px;padding:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;user-select:text;-webkit-user-select:text;";
+ const close=document.createElement("button");
+ close.type="button";
+ close.textContent="Tutup";
+ close.style.cssText="margin-top:12px;padding:11px 18px;border:0;border-radius:8px;background:#64748b;color:#fff;font-weight:600;";
+ close.addEventListener("click",()=>overlay.remove());
+ panel.append(heading,note,area,close);
+ overlay.append(panel);
+ document.body.append(overlay);
+ area.focus();
+ area.select();
+}
+function copyResult(){copyText(generatedOutput,"Semua hasil")}
+function copyAllPrompts(){copyText(generatedPrompts.join("\n\n--------------------\n\n"),"Semua prompt scene")}
+</script>
+</body>
+</html>                                                         
